@@ -26,9 +26,9 @@ public class MovimentacoesController {
     }
 
     @PostMapping
-    public MovimentacaoEntity movimentacaoEntity(@RequestParam Long id, @RequestParam  MovimentacaoType tipo, @RequestParam Integer quantidade, @RequestParam String observacao)  {
+    public MovimentacaoEntity movimentacaoEntity(@RequestParam Long loteId, @RequestParam  MovimentacaoType tipo, @RequestParam Integer quantidade, @RequestParam (required = false) String observacao)  {
 
-        return movimentacaoService.registrarMovimentacao(id, tipo, quantidade, observacao);
+        return movimentacaoService.registrarMovimentacao(loteId, tipo, quantidade, observacao);
     }
 
 

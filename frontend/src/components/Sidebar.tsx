@@ -12,7 +12,6 @@ export default function Sidebar() {
       </div>
       <div className="nav-label">MENU PRINCIPAL</div>
       <Link className={`nav-link ${pathname.startsWith("/estoque") ? "active" : ""}`} href="/estoque"><span className="nav-icon">▤</span><span className="nav-text">Estoque</span></Link>
-      <div className="sidebar-footer">Day Pharma · Controle de estoque</div>
     </aside>
   );
 }
