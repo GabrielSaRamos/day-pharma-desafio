@@ -4,7 +4,6 @@ import com.daypharma.backend.entity.LoteEntity;
 import com.daypharma.backend.enums.LocalizacaoType;
 import com.daypharma.backend.service.LoteService;
 import org.springframework.web.bind.annotation.*;
-
 import java.util.List;
 
 @RestController

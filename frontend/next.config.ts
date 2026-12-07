@@ -6,6 +6,7 @@ const nextConfig: NextConfig = {
     agentFeedback: true,
   },
   cacheComponents: true,
+  output: "standalone", // Gera uma versão independente do aplicativo Next.js, incluindo todas as dependências necessárias para execução.
   partialPrefetching: true,
 };
 

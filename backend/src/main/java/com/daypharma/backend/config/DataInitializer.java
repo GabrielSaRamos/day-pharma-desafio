@@ -37,11 +37,9 @@ public class DataInitializer implements CommandLineRunner {
 
     @Override
     public void run(String... args) throws Exception {
-
         carregarProdutos();
         carregarLotes();
         carregarMovimentacoes();
-
     }
 
     private void carregarProdutos() throws Exception {
@@ -107,11 +105,11 @@ public class DataInitializer implements CommandLineRunner {
                 new TypeReference<>() {}
         );
 
-        for (MovimentacaoDTO dto : movimentacoes) {
+        if (movimentacaoRepository.count() > 0) {
+            return;
+        }
 
-            if (movimentacaoRepository.existsById(dto.id())) {
-                continue;
-            }
+        for (MovimentacaoDTO dto : movimentacoes) {
 
             LoteEntity loteEntity = loteRepository.findById(dto.loteId())
                     .orElseThrow(() -> new RuntimeException(
@@ -120,7 +118,6 @@ public class DataInitializer implements CommandLineRunner {
 
             MovimentacaoEntity movimentacaoEntity = new MovimentacaoEntity();
 
-            movimentacaoEntity.setId(dto.id());
             movimentacaoEntity.setLote(loteEntity);
             movimentacaoEntity.setTipo(MovimentacaoType.valueOf(dto.tipo()));
             movimentacaoEntity.setQuantidade(dto.quantidade());
